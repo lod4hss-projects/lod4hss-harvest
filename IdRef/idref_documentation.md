@@ -2,7 +2,7 @@
 
 This page documents how to do federated queries with the IdRef endpoint.
 
-The SPARQL Endpoint of the BnF is: https://data.idref.fr/sparql
+The SPARQL Endpoint of the IdRef is: https://data.idref.fr/sparql
 
 ## Getting the IdRef in an SDHSS Endpoint
 
@@ -20,6 +20,34 @@ WHERE {
   FILTER (CONTAINS(STR(?idRefUri), "idref"))
 }
 LIMIT 10
+```
+
+## Getting the BnF URIs through the IdRef Endpoint
+
+```
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdh-short: <https://sdhss.org/ontology/shortcuts/>
+
+SELECT ?s ?sLabel ?idRef ?bnf ?uri_about
+WHERE {
+  {
+    SELECT ?s ?idRef ?sLabel
+    WHERE {
+      ?s owl:sameAs ?idRef ;
+         sdh-short:P9 ?sLabel .
+      FILTER (CONTAINS(STR(?idRef), 'idref'))
+    }
+    LIMIT 100
+  }
+  SERVICE <https://data.idref.fr/sparql> {
+    ?idRef owl:sameAs ?bnf .
+
+    FILTER (CONTAINS(STR(?bnf), 'bnf'))
+    BIND (URI(REPLACE(STR(?bnf), 'foaf:Person', 'about')) AS ?uri_about)
+  }
+}
 ```
 
 ## Connecting to the IdRef Service and getting the bibliographic data

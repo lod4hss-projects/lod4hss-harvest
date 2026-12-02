@@ -2,7 +2,7 @@
 
 This page documents how to do federated queries with the IdRef endpoint.
 
-The SPARQL Endpoint of the BnF is: https://query.wikidata.org/sparql
+The SPARQL Endpoint of the Wikidata is: https://query.wikidata.org/sparql
 
 ## Getting the Wikidata in a SDHSS endpoint
 
